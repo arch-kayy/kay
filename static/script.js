@@ -24,7 +24,6 @@ document.addEventListener("DOMContentLoaded", () => {
       section.classList.remove("is-current");
       section.classList.add("is-complete");
     }
-    document.documentElement.classList.add("sequence-complete");
     skipButton.textContent = "All content shown";
     skipButton.disabled = true;
   };
@@ -68,7 +67,6 @@ document.addEventListener("DOMContentLoaded", () => {
       await wait(nextCommandDelay);
     }
 
-    document.documentElement.classList.add("sequence-complete");
     skipButton.textContent = "All content shown";
     skipButton.disabled = true;
   };

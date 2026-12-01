@@ -24,8 +24,13 @@ type contactItem struct {
 	Value string
 }
 
+type language struct {
+	Name string
+	Icon string
+}
+
 type pageData struct {
-	Languages   []string
+	Languages   []language
 	Projects    []project
 	Environment []environmentItem
 	Expertise   []string
@@ -40,9 +45,21 @@ func main() {
 	}
 
 	data := pageData{
-		Languages: []string{
-			"C", "C++", "Rust", "Go", "Python", "Java",
-			"Kotlin", "Dart", "JavaScript", "TypeScript", "PHP", "Bash",
+		Languages: []language{
+			{Name: "C", Icon: "c.svg"},
+			{Name: "C++", Icon: "cplusplus.svg"},
+			{Name: "Rust", Icon: "rust.svg"},
+			{Name: "Go", Icon: "go.svg"},
+			{Name: "Python", Icon: "python.svg"},
+			{Name: "Java", Icon: "java.svg"},
+			{Name: "Kotlin", Icon: "kotlin.svg"},
+			{Name: "Dart", Icon: "dart.svg"},
+			{Name: "JavaScript", Icon: "javascript.svg"},
+			{Name: "TypeScript", Icon: "typescript.svg"},
+			{Name: "PHP", Icon: "php.svg"},
+			{Name: "Bash", Icon: "bash.svg"},
+			{Name: "C#", Icon: "csharp.svg"},
+			{Name: "Assembly", Icon: "assembly-cpu.svg"},
 		},
 		Projects: []project{
 			{Name: "EducationLearn", Description: "Project details coming soon.", Stack: "Not listed"},
@@ -55,9 +72,9 @@ func main() {
 		Environment: []environmentItem{
 			{Name: "Operating System", Value: "Arch Linux"},
 			{Name: "Window Manager", Value: "bspwm"},
-			{Name: "Editor", Value: "Emacs"},
+			{Name: "Editors", Value: "Vim, Neovim, Emacs"},
 			{Name: "Notes", Value: "Org mode / org-roam"},
-			{Name: "Shell", Value: "Bash"},
+			{Name: "Shells", Value: "Bash, Zsh"},
 			{Name: "Version Control", Value: "Git"},
 		},
 		Expertise: []string{
@@ -74,7 +91,8 @@ func main() {
 		Contacts: []contactItem{
 			{Name: "Email", Value: "Not provided"},
 			{Name: "GitHub", Value: "Not provided"},
-			{Name: "GitLab / Codeberg", Value: "Not provided"},
+			{Name: "GitLab", Value: "Not provided"},
+			{Name: "Codeberg", Value: "Not provided"},
 		},
 	}
 

@@ -31,6 +31,7 @@ after template changes; page and asset responses are marked `no-store`.
 ├── templates/
 │   └── index.html
 └── static/
+    ├── icons/
     ├── style.css
     └── script.js
 ```
@@ -42,3 +43,7 @@ available without JavaScript, the sequence can be skipped, and reduced-motion
 preferences display everything immediately. Project details, repositories,
 and contact details are intentionally left as placeholders until real
 information is available.
+
+Language and processor SVGs are stored locally under `static/icons/` and are
+from Simple Icons, Devicon (Java and C#), and Lucide (the generic processor
+icon used for Assembly).

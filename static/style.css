@@ -24,7 +24,7 @@ html {
 
 body {
   min-width: 320px;
-  max-width: 920px;
+  max-width: 1240px;
   margin: 0;
   padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 6vw, 3.75rem);
   color: var(--text);
@@ -160,14 +160,6 @@ button:focus-visible {
   visibility: visible;
 }
 
-.js-sequence .page-footer {
-  display: none;
-}
-
-.js-sequence.sequence-complete .page-footer {
-  display: flex;
-}
-
 .js-sequence .show-all:not(:focus-visible) {
   position: fixed;
   top: 1rem;
@@ -233,24 +225,35 @@ h1 {
   border: 0;
 }
 
-.inline-list {
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 1.25rem 1rem;
+  max-width: 1080px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.inline-list li {
-  display: inline;
+.language-item {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.45rem;
+  min-width: 0;
   color: var(--text);
+  text-align: center;
 }
 
-.inline-list li + li::before {
-  content: " · ";
-  color: var(--muted);
+.language-item img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
 
 .project-list {
-  max-width: 740px;
+  max-width: 900px;
 }
 
 .project {
@@ -320,7 +323,7 @@ h1 {
 }
 
 .document-list li::before {
-  content: "- ";
+  content: "> ";
   color: var(--mauve);
 }
 
@@ -342,29 +345,6 @@ h1 {
   color: var(--muted);
 }
 
-.page-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.15rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.82rem;
-}
-
-.page-footer p {
-  margin: 0;
-}
-
-.cursor {
-  display: inline-block;
-  width: 0.55em;
-  height: 1em;
-  vertical-align: -0.15em;
-  background: var(--mauve);
-}
-
 @media (max-width: 600px) {
   body {
     padding: 1.25rem 1rem;
@@ -381,6 +361,11 @@ h1 {
 
   .document-list {
     grid-template-columns: 1fr;
+  }
+
+  .language-grid {
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 1rem 0.5rem;
   }
 
   .config-list div {
