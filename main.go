@@ -101,7 +101,7 @@ func main() {
 		port = "8080"
 	}
 	addr := ":" + port
-	log.Printf("portfolio server listening on http://localhost%s", addr)
+	log.Printf("portfolio server listening on %s", addr)
 	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		mux.ServeHTTP(w, r)
