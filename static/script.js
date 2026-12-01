@@ -6,13 +6,12 @@ if (!motionPreference.matches) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const sections = [...document.querySelectorAll(".command-section")];
-  const skipButton = document.querySelector(".show-all");
   const characterInterval = 70;
   const commandOutputDelay = 350;
   const nextCommandDelay = 650;
   let stopped = false;
 
-  const revealAll = () => {
+  const completeSequence = () => {
     stopped = true;
     for (const section of sections) {
       const output = section.querySelector(".command-output");
@@ -24,16 +23,11 @@ document.addEventListener("DOMContentLoaded", () => {
       section.classList.remove("is-current");
       section.classList.add("is-complete");
     }
-    skipButton.textContent = "All content shown";
-    skipButton.disabled = true;
   };
 
   if (motionPreference.matches) {
     return;
   }
-
-  skipButton.hidden = false;
-  skipButton.addEventListener("click", revealAll);
 
   const wait = (milliseconds) => new Promise((resolve) => window.setTimeout(resolve, milliseconds));
 
@@ -66,16 +60,13 @@ document.addEventListener("DOMContentLoaded", () => {
       section.classList.add("is-complete");
       await wait(nextCommandDelay);
     }
-
-    skipButton.textContent = "All content shown";
-    skipButton.disabled = true;
   };
 
   typeSequence();
 
   motionPreference.addEventListener("change", (event) => {
     if (event.matches && !stopped) {
-      revealAll();
+      completeSequence();
     }
   });
 });

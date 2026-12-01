@@ -45,8 +45,7 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
-a:focus-visible,
-button:focus-visible {
+a:focus-visible {
   outline: 2px solid var(--teal);
   outline-offset: 4px;
   border-radius: 2px;
@@ -65,35 +64,6 @@ button:focus-visible {
 
 .skip-link:focus {
   transform: translateY(0);
-}
-
-.show-all {
-  margin: 0 0 1.25rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 0.78rem;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
-.show-all:hover {
-  color: var(--teal);
-  text-decoration-color: currentColor;
-}
-
-.show-all:disabled {
-  color: var(--muted);
-  text-decoration: none;
-  cursor: default;
-}
-
-.show-all[hidden] {
-  display: none;
 }
 
 .js-sequence .command-section {
@@ -158,30 +128,6 @@ button:focus-visible {
 .js-sequence .typed-command.is-typing,
 .js-sequence .typed-command.is-typed {
   visibility: visible;
-}
-
-.js-sequence .show-all:not(:focus-visible) {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 1;
-  margin: 0;
-  padding: 0.4rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  background: var(--base);
-}
-
-.js-sequence .show-all:focus-visible {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 1;
-  margin: 0;
-  padding: 0.4rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  background: var(--base);
 }
 
 .command-output {
@@ -323,7 +269,7 @@ h1 {
 }
 
 .document-list li::before {
-  content: "> ";
+  content: ">> ";
   color: var(--mauve);
 }
 
