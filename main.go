@@ -5,14 +5,8 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 )
-
-type project struct {
-	Name        string
-	Description string
-	Stack       string
-	URL         string
-}
 
 type environmentItem struct {
 	Name  string
@@ -38,13 +32,33 @@ type pageData struct {
 	Contacts    []contactItem
 }
 
+type notFoundData struct {
+	Path string
+}
+
 func main() {
-	tmpl, err := template.ParseFiles("templates/index.html")
+	tmpl, err := template.ParseFiles(
+		"templates/index.html",
+		"templates/project.html",
+		"templates/not-found.html",
+	)
 	if err != nil {
-		log.Fatalf("parse page template: %v", err)
+		log.Fatalf("parse page templates: %v", err)
 	}
 
-	data := pageData{
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	addr := ":" + port
+	log.Printf("portfolio server listening on %s", addr)
+	if err := http.ListenAndServe(addr, newHandler(tmpl, portfolioData())); err != nil {
+		log.Fatalf("serve portfolio: %v", err)
+	}
+}
+
+func portfolioData() pageData {
+	return pageData{
 		Languages: []language{
 			{Name: "C", Icon: "c.svg"},
 			{Name: "C++", Icon: "cplusplus.svg"},
@@ -61,14 +75,7 @@ func main() {
 			{Name: "C#", Icon: "csharp.svg"},
 			{Name: "Assembly", Icon: "assembly-cpu.svg"},
 		},
-		Projects: []project{
-			{Name: "EducationLearn", Description: "Project details coming soon.", Stack: "Not listed"},
-			{Name: "InfoHub", Description: "Project details coming soon.", Stack: "Not listed"},
-			{Name: "LMS", Description: "Project details coming soon.", Stack: "Not listed"},
-			{Name: "Nursora", Description: "Project details coming soon.", Stack: "Not listed"},
-			{Name: "Personal Chromium-based browser", Description: "Project details coming soon.", Stack: "Not listed"},
-			{Name: "Arch Linux configuration", Description: "Project details coming soon.", Stack: "Not listed"},
-		},
+		Projects: projects,
 		Environment: []environmentItem{
 			{Name: "Operating System", Value: "Arch Linux"},
 			{Name: "Window Manager", Value: "bspwm"},
@@ -95,9 +102,31 @@ func main() {
 			{Name: "Codeberg", Value: "Not provided"},
 		},
 	}
+}
+
+func newHandler(tmpl *template.Template, data pageData) http.Handler {
+	projectsBySlug := make(map[string]project, len(data.Projects))
+	for _, item := range data.Projects {
+		projectsBySlug[item.Slug] = item
+	}
 
 	mux := http.NewServeMux()
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+	mux.HandleFunc("/projects/", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet && r.Method != http.MethodHead {
+			w.Header().Set("Allow", "GET, HEAD")
+			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
+
+		slug := strings.TrimPrefix(r.URL.Path, "/projects/")
+		item, ok := projectsBySlug[slug]
+		if !ok {
+			renderTemplate(w, tmpl, "not-found.html", notFoundData{Path: r.URL.Path}, http.StatusNotFound)
+			return
+		}
+		renderTemplate(w, tmpl, "project.html", item, http.StatusOK)
+	})
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)
@@ -108,23 +137,21 @@ func main() {
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := tmpl.Execute(w, data); err != nil {
-			log.Printf("render page: %v", err)
-		}
+		renderTemplate(w, tmpl, "index.html", data, http.StatusOK)
 	})
 
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = "8080"
-	}
-	addr := ":" + port
-	log.Printf("portfolio server listening on %s", addr)
-	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		mux.ServeHTTP(w, r)
 	})
-	if err := http.ListenAndServe(addr, handler); err != nil {
-		log.Fatalf("serve portfolio: %v", err)
+}
+
+func renderTemplate(w http.ResponseWriter, tmpl *template.Template, name string, data any, status int) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	if status != http.StatusOK {
+		w.WriteHeader(status)
+	}
+	if err := tmpl.ExecuteTemplate(w, name, data); err != nil {
+		log.Printf("render %s: %v", name, err)
 	}
 }

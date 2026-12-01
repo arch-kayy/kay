@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e1e2e">
+  <meta name="description" content="Project details for {{.Name}} on Kay's portfolio.">
+  <title>{{.Name}} — kay@archlinux</title>
+  <link rel="stylesheet" href="/static/style.css?v=project-pages-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main">
+    <section class="command-section" aria-labelledby="project-title">
+      <p class="command-line">
+        <span class="prompt-host">kay@archlinux</span> <span class="prompt-path">~/projects/{{.Slug}}</span> <span class="prompt-symbol">$</span>
+        <span class="command-text">cat project.md</span>
+      </p>
+      <div class="command-output">
+        <h1 id="project-title">{{.Name}}</h1>
+        {{if not .Details.Sections}}
+        <p class="project-notice">Additional project details are not available yet.</p>
+        {{end}}
+      </div>
+    </section>
+
+    {{$project := .}}
+    {{range $index, $section := .Details.Sections}}
+    <section class="command-section project-detail-section" aria-labelledby="project-section-{{$index}}">
+      <p class="command-line">
+        <span class="prompt-host">kay@archlinux</span> <span class="prompt-path">~/projects/{{$project.Slug}}</span> <span class="prompt-symbol">$</span>
+        <span class="command-text">{{if $section.Command}}{{$section.Command}}{{else}}cat details.md{{end}}</span>
+      </p>
+      <div class="command-output">
+        <h2 id="project-section-{{$index}}">{{$section.Title}}</h2>
+        {{range $section.Paragraphs}}<p>{{.}}</p>{{end}}
+        {{if $section.Items}}
+        <ul class="document-list">
+          {{range $section.Items}}<li>{{.}}</li>{{end}}
+        </ul>
+        {{end}}
+        {{if $section.Images}}
+        <div class="project-gallery">
+          {{range $section.Images}}
+          <figure>
+            <img src="{{.Src}}" alt="{{.Alt}}" loading="lazy">
+            {{if .Caption}}<figcaption>{{.Caption}}</figcaption>{{end}}
+          </figure>
+          {{end}}
+        </div>
+        {{end}}
+      </div>
+    </section>
+    {{end}}
+
+    {{if .Details.Links}}
+    <section class="command-section" aria-labelledby="project-links-title">
+      <p class="command-line">
+        <span class="prompt-host">kay@archlinux</span> <span class="prompt-path">~/projects/{{.Slug}}</span> <span class="prompt-symbol">$</span>
+        <span class="command-text">ls links/</span>
+      </p>
+      <div class="command-output">
+        <h2 id="project-links-title" class="sr-only">Project links</h2>
+        <ul class="document-list">
+          {{range .Details.Links}}<li><a href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>{{end}}
+        </ul>
+      </div>
+    </section>
+    {{end}}
+
+    <p class="project-back"><a href="/">Back to portfolio</a></p>
+  </main>
+</body>
+</html>

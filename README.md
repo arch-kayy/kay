@@ -27,22 +27,28 @@ after template changes; page and asset responses are marked `no-store`.
 ```text
 .
 ├── main.go
+├── projects.go
+├── main_test.go
 ├── go.mod
 ├── templates/
-│   └── index.html
+│   ├── index.html
+│   ├── not-found.html
+│   └── project.html
 └── static/
     ├── icons/
     ├── style.css
     └── script.js
 ```
 
-`main.go` defines the portfolio content and HTTP routes. `templates/index.html`
-renders the document, while `static/style.css` and `static/script.js` provide
-its responsive styling and sequential command reveal. All content remains
-available without JavaScript, the sequence can be skipped, and reduced-motion
-preferences display everything immediately. Project details, repositories,
-and contact details are intentionally left as placeholders until real
-information is available.
+`main.go` defines the HTTP routes and shared portfolio data. `projects.go`
+contains project slugs and optional structured details; `/projects/{slug}`
+uses one reusable template and omits empty detail sections. The index, project,
+and 404 templates share `static/style.css`. The landing page's sequential
+command reveal is in `static/script.js`; content remains available without
+JavaScript and reduced-motion preferences display it immediately.
+
+Project descriptions, stacks, links, screenshots, and additional documentation
+remain placeholders until verified information is available.
 
 Language and processor SVGs are stored locally under `static/icons/` and are
 from Simple Icons, Devicon (Java and C#), and Lucide (the generic processor

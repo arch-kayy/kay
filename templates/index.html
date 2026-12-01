@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1e1e2e">
   <meta name="description" content="Kay — software developer and cybersecurity enthusiast.">
   <title>kay@archlinux: ~</title>
-  <link rel="stylesheet" href="/static/style.css?v=portfolio-refinements-2">
+  <link rel="stylesheet" href="/static/style.css?v=project-pages-1">
   <script src="/static/script.js?v=portfolio-refinements-2"></script>
 </head>
 <body>
@@ -54,8 +54,9 @@
             <h3>{{.Name}}</h3>
             <p>{{.Description}}</p>
             <p class="project-meta"><span>stack:</span> {{.Stack}} <span class="meta-divider">·</span> <span>link:</span>
-              {{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener noreferrer">visit project</a>{{else}}Not provided{{end}}
+              {{if .Details.Links}}{{range $index, $link := .Details.Links}}{{if $index}} · {{end}}<a href="{{$link.URL}}" target="_blank" rel="noopener noreferrer">{{$link.Label}}</a>{{end}}{{else}}Not provided{{end}}
             </p>
+            <p class="project-detail-link"><a href="/projects/{{.Slug}}">View project details</a></p>
           </article>
           {{end}}
         </div>

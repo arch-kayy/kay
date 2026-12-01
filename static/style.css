@@ -23,7 +23,6 @@ html {
 }
 
 body {
-  min-width: 320px;
   max-width: 1240px;
   margin: 0;
   padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 6vw, 3.75rem);
@@ -227,6 +226,51 @@ h1 {
 .project .project-meta {
   color: var(--muted);
   font-size: 0.78rem;
+}
+
+.project .project-detail-link {
+  margin-top: 0.25rem;
+}
+
+.project-notice {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+}
+
+.project-detail-section h2 {
+  margin: 0 0 0.45rem;
+  color: var(--blue);
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  margin-top: 0.8rem;
+}
+
+.project-gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.project-gallery img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+.project-gallery figcaption {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.project-back {
+  margin: 0 0 1.65rem 1.2rem;
 }
 
 .project-meta span:first-child,
