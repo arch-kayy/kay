@@ -50,6 +50,6 @@ JavaScript and reduced-motion preferences display it immediately.
 Project descriptions, stacks, links, screenshots, and additional documentation
 remain placeholders until verified information is available.
 
-Language and processor SVGs are stored locally under `static/icons/` and are
-from Simple Icons, Devicon (Java and C#), and Lucide (the generic processor
-icon used for Assembly).
+Language SVGs are stored locally under `static/icons/`. Most are from
+Devicon; the Assembly icon is from SVG Repo and the vscode-icons project.
+License and source notices are in `static/icons/THIRD_PARTY_NOTICES.txt`.

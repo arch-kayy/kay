@@ -73,7 +73,9 @@ func portfolioData() pageData {
 			{Name: "PHP", Icon: "php.svg"},
 			{Name: "Bash", Icon: "bash.svg"},
 			{Name: "C#", Icon: "csharp.svg"},
-			{Name: "Assembly", Icon: "assembly-cpu.svg"},
+			{Name: "Assembly", Icon: "assembly.svg"},
+			{Name: "Swift", Icon: "swift.svg"},
+			{Name: "Lua", Icon: "lua.svg"},
 		},
 		Projects: projects,
 		Environment: []environmentItem{

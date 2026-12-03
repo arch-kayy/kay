@@ -5,6 +5,8 @@ import (
 	"html/template"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -143,7 +145,23 @@ func TestProjectTemplateRendersOptionalStructuredDetails(t *testing.T) {
 			t.Errorf("project page missing %q", expected)
 		}
 	}
+
 	if strings.Contains(body.String(), "Additional project details are not available yet.") {
 		t.Error("populated project details should not show the unavailable notice")
+	}
+}
+
+func TestLanguageIconsExist(t *testing.T) {
+	data := portfolioData()
+	if len(data.Languages) != 16 {
+		t.Fatalf("language count = %d, want 16", len(data.Languages))
+	}
+
+	for _, item := range data.Languages {
+		t.Run(item.Name, func(t *testing.T) {
+			if _, err := os.Stat(filepath.Join("static", "icons", item.Icon)); err != nil {
+				t.Errorf("language icon %q: %v", item.Icon, err)
+			}
+		})
 	}
 }
