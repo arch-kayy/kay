@@ -158,6 +158,14 @@ h1 {
   color: var(--subtext);
 }
 
+.intro-copy p {
+  margin: 0 0 0.9rem;
+}
+
+.intro-copy p:last-child {
+  margin-bottom: 0;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
