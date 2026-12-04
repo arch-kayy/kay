@@ -48,6 +48,23 @@
       </div>
     </section>
 
+    <section id="frameworks" class="command-section" aria-label="Frameworks &amp; Libraries">
+      <p class="command-line">
+        <span class="prompt-host">kay@archlinux</span> <span class="prompt-path">~</span> <span class="prompt-symbol">$</span>
+        <span class="command-text" data-command="cat frameworks-and-libraries.md"><span class="sr-only">cat frameworks-and-libraries.md</span><span class="typed-command" aria-hidden="true">cat frameworks-and-libraries.md</span></span>
+      </p>
+      <div class="command-output">
+        <ul class="language-grid" aria-label="Frameworks and libraries">
+          {{range .Frameworks}}
+          <li class="language-item">
+            <img src="/static/icons/{{.Icon}}" width="48" height="48" alt="">
+            <span>{{.Name}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </div>
+    </section>
+
     <section id="projects" class="command-section" aria-labelledby="projects-title">
       <p class="command-line">
         <span class="prompt-host">kay@archlinux</span> <span class="prompt-path">~</span> <span class="prompt-symbol">$</span>
@@ -56,9 +73,14 @@
       <div class="command-output">
         <h2 id="projects-title" class="sr-only">Projects</h2>
         <div class="project-list">
+          {{$category := ""}}
           {{range .Projects}}
+          {{if ne $category .Category}}
+          <h3 class="project-category-title">{{.Category}}</h3>
+          {{$category = .Category}}
+          {{end}}
           <article class="project">
-            <h3>{{.Name}}</h3>
+            <h4>{{.Name}}</h4>
             <p>{{.Description}}</p>
             <p class="project-meta"><span>stack:</span> {{.Stack}} <span class="meta-divider">·</span> <span>link:</span>
               {{if .Details.Links}}{{range $index, $link := .Details.Links}}{{if $index}} · {{end}}<a href="{{$link.URL}}" target="_blank" rel="noopener noreferrer">{{$link.Label}}</a>{{end}}{{else}}Not provided{{end}}

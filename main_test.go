@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"html"
 	"html/template"
 	"net/http"
 	"net/http/httptest"
@@ -153,15 +154,130 @@ func TestProjectTemplateRendersOptionalStructuredDetails(t *testing.T) {
 
 func TestLanguageIconsExist(t *testing.T) {
 	data := portfolioData()
-	if len(data.Languages) != 16 {
-		t.Fatalf("language count = %d, want 16", len(data.Languages))
+	expectedLanguages := []string{
+		"C", "C++", "Rust", "Go", "Bash", "Assembly", "TypeScript", "Ruby",
+		"Lua", "Java", "Python", "Swift", "Kotlin", "Dart", "PHP",
+		"JavaScript", "C#",
+	}
+	if len(data.Languages) != len(expectedLanguages) {
+		t.Fatalf("language count = %d, want %d", len(data.Languages), len(expectedLanguages))
 	}
 
-	for _, item := range data.Languages {
+	for index, item := range data.Languages {
 		t.Run(item.Name, func(t *testing.T) {
+			if item.Name != expectedLanguages[index] {
+				t.Errorf("language[%d] = %q, want %q", index, item.Name, expectedLanguages[index])
+			}
 			if _, err := os.Stat(filepath.Join("static", "icons", item.Icon)); err != nil {
 				t.Errorf("language icon %q: %v", item.Icon, err)
 			}
 		})
+	}
+
+	expectedFrameworks := []string{
+		"React", "Next.js", "Spring Boot", "Ruby on Rails", "Laravel", "Flutter", "ASP.NET Core",
+	}
+	if len(data.Frameworks) != len(expectedFrameworks) {
+		t.Fatalf("framework count = %d, want %d", len(data.Frameworks), len(expectedFrameworks))
+	}
+	for index, item := range data.Frameworks {
+		t.Run(item.Name, func(t *testing.T) {
+			if item.Name != expectedFrameworks[index] {
+				t.Errorf("framework[%d] = %q, want %q", index, item.Name, expectedFrameworks[index])
+			}
+			if _, err := os.Stat(filepath.Join("static", "icons", item.Icon)); err != nil {
+				t.Errorf("framework icon %q: %v", item.Icon, err)
+			}
+		})
+	}
+}
+
+func TestTechnologySectionsRenderInOrder(t *testing.T) {
+	handler := newHandler(testTemplates(t), portfolioData())
+	request := httptest.NewRequest(http.MethodGet, "/", nil)
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	body := html.UnescapeString(response.Body.String())
+
+	for _, name := range []string{
+		"C", "C++", "Rust", "Go", "Bash", "Assembly", "TypeScript", "Ruby",
+		"Lua", "Java", "Python", "Swift", "Kotlin", "Dart", "PHP", "JavaScript", "C#",
+		"React", "Next.js", "Spring Boot",
+		"Ruby on Rails", "Laravel", "Flutter", "ASP.NET Core",
+	} {
+		if !strings.Contains(body, name) {
+			t.Errorf("landing page missing technology %q", name)
+		}
+	}
+
+	expectedOrder := []string{
+		`<span>C</span>`, `<span>C++</span>`, `<span>Rust</span>`, `<span>Go</span>`,
+		`<span>Bash</span>`, `<span>Assembly</span>`, `<span>TypeScript</span>`,
+		`<span>Ruby</span>`, `<span>Lua</span>`, `<span>Java</span>`, `<span>Python</span>`,
+		`<span>Swift</span>`, `<span>Kotlin</span>`, `<span>Dart</span>`, `<span>PHP</span>`,
+		`<span>JavaScript</span>`, `<span>C#</span>`,
+		`<span>React</span>`, `<span>Next.js</span>`, `<span>Spring Boot</span>`,
+		`<span>Ruby on Rails</span>`, `<span>Laravel</span>`, `<span>Flutter</span>`,
+		`<span>ASP.NET Core</span>`,
+	}
+	lastIndex := -1
+	for _, item := range expectedOrder {
+		index := strings.Index(body, item)
+		if index <= lastIndex {
+			t.Errorf("technology content %q is missing or out of order", item)
+		}
+		lastIndex = index
+	}
+
+	frameworks := response.Body.String()
+	if !strings.Contains(frameworks, `data-command="cat frameworks-and-libraries.md"`) {
+		t.Error("frameworks section is missing its terminal command")
+	}
+	if strings.Contains(frameworks, `<h2 id="frameworks-title"`) {
+		t.Error("frameworks section should not render a visible heading")
+	}
+}
+
+func TestProjectCategoryOrder(t *testing.T) {
+	expected := []struct {
+		category string
+		name     string
+	}{
+		{"Personal Projects", "Personal Chromium-based browser"},
+		{"Personal Projects", "Arch Linux configuration"},
+		{"Personal Projects", "Nursora"},
+		{"Client Projects", "LMS"},
+		{"Academic Projects", "EducationLearn"},
+		{"Academic Projects", "InfoHub"},
+	}
+	if len(projects) != len(expected) {
+		t.Fatalf("project count = %d, want %d", len(projects), len(expected))
+	}
+	for index, item := range projects {
+		if item.Category != expected[index].category || item.Name != expected[index].name {
+			t.Errorf("project[%d] = (%q, %q), want (%q, %q)",
+				index, item.Category, item.Name, expected[index].category, expected[index].name)
+		}
+	}
+
+	handler := newHandler(testTemplates(t), portfolioData())
+	request := httptest.NewRequest(http.MethodGet, "/", nil)
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	body := html.UnescapeString(response.Body.String())
+
+	lastIndex := -1
+	for _, name := range []string{
+		"Personal Projects", "Personal Chromium-based browser", "Arch Linux configuration",
+		"Nursora", "Client Projects", "LMS", "Academic Projects", "EducationLearn", "InfoHub",
+	} {
+		index := strings.Index(body, name)
+		if index <= lastIndex {
+			t.Errorf("project category content %q is missing or out of order", name)
+		}
+		if strings.Count(body, name) != 1 {
+			t.Errorf("project category content %q appears %d times, want once", name, strings.Count(body, name))
+		}
+		lastIndex = index
 	}
 }
