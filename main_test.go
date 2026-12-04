@@ -65,6 +65,9 @@ func TestProjectDetailLinksOnLandingPage(t *testing.T) {
 		t.Fatalf("status = %d, want %d", response.Code, http.StatusOK)
 	}
 	body := response.Body.String()
+	if strings.Contains(body, "<h4><a") {
+		t.Error("project names should not be links")
+	}
 	for _, item := range projects {
 		link := `href="/projects/` + item.Slug + `">View project details</a>`
 		if !strings.Contains(body, link) {

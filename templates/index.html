@@ -80,9 +80,9 @@
           {{$category = .Category}}
           {{end}}
           <article class="project">
-            <h4><a class="project-name" href="/projects/{{.Slug}}">{{.Name}}</a></h4>
+            <h4>{{.Name}}</h4>
             <p>{{.Description}}</p>
-            <p class="project-meta"><span>stack:</span> {{.Stack}} <span class="meta-divider">·</span> <span>link:</span>
+            <p class="project-meta"><span class="project-meta-label">stack:</span> {{.Stack}} <span class="meta-divider">·</span> <span class="project-meta-label">link:</span>
               {{if .Details.Links}}{{range $index, $link := .Details.Links}}{{if $index}} · {{end}}<a href="{{$link.URL}}" target="_blank" rel="noopener noreferrer">{{$link.Label}}</a>{{end}}{{else}}Not provided{{end}}
             </p>
             <p class="project-detail-link"><a href="/projects/{{.Slug}}">View project details</a></p>

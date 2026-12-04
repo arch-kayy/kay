@@ -235,10 +235,6 @@ h1 {
   font-weight: 500;
 }
 
-.project-name {
-  color: var(--muted);
-}
-
 .project p {
   margin: 0.2rem 0 0;
   color: var(--subtext);
@@ -295,8 +291,8 @@ h1 {
   margin: 0 0 1.65rem 1.2rem;
 }
 
-.project-meta span:first-child,
-.project-meta span:nth-of-type(2) {
+.project-meta-label,
+.project-meta .meta-divider {
   color: var(--mauve);
 }
 
