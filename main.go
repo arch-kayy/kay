@@ -18,13 +18,14 @@ type contactItem struct {
 	Value string
 }
 
-type language struct {
+type technology struct {
 	Name string
 	Icon string
 }
 
 type pageData struct {
-	Languages   []language
+	Languages   []technology
+	Frameworks  []technology
 	Projects    []project
 	Environment []environmentItem
 	Expertise   []string
@@ -59,23 +60,33 @@ func main() {
 
 func portfolioData() pageData {
 	return pageData{
-		Languages: []language{
+		Languages: []technology{
 			{Name: "C", Icon: "c.svg"},
 			{Name: "C++", Icon: "cplusplus.svg"},
 			{Name: "Rust", Icon: "rust.svg"},
 			{Name: "Go", Icon: "go.svg"},
-			{Name: "Python", Icon: "python.svg"},
+			{Name: "Bash", Icon: "bash.svg"},
+			{Name: "Assembly", Icon: "assembly.svg"},
+			{Name: "TypeScript", Icon: "typescript.svg"},
+			{Name: "Ruby", Icon: "ruby.svg"},
+			{Name: "Lua", Icon: "lua.svg"},
 			{Name: "Java", Icon: "java.svg"},
+			{Name: "Python", Icon: "python.svg"},
+			{Name: "Swift", Icon: "swift.svg"},
 			{Name: "Kotlin", Icon: "kotlin.svg"},
 			{Name: "Dart", Icon: "dart.svg"},
-			{Name: "JavaScript", Icon: "javascript.svg"},
-			{Name: "TypeScript", Icon: "typescript.svg"},
 			{Name: "PHP", Icon: "php.svg"},
-			{Name: "Bash", Icon: "bash.svg"},
+			{Name: "JavaScript", Icon: "javascript.svg"},
 			{Name: "C#", Icon: "csharp.svg"},
-			{Name: "Assembly", Icon: "assembly.svg"},
-			{Name: "Swift", Icon: "swift.svg"},
-			{Name: "Lua", Icon: "lua.svg"},
+		},
+		Frameworks: []technology{
+			{Name: "React", Icon: "react.svg"},
+			{Name: "Next.js", Icon: "nextjs.svg"},
+			{Name: "Spring Boot", Icon: "spring-boot.svg"},
+			{Name: "Ruby on Rails", Icon: "rails.svg"},
+			{Name: "Laravel", Icon: "laravel.svg"},
+			{Name: "Flutter", Icon: "flutter.svg"},
+			{Name: "ASP.NET Core", Icon: "aspnet-core.svg"},
 		},
 		Projects: projects,
 		Environment: []environmentItem{
@@ -87,15 +98,14 @@ func portfolioData() pageData {
 			{Name: "Version Control", Value: "Git"},
 		},
 		Expertise: []string{
+			"Linux administration", "Vulnerability research", "Cybersecurity",
+			"Web application penetration testing", "Backend and API development",
 			"Software development", "Web development", "Application development",
-			"Backend and API development", "Cybersecurity",
-			"Web application penetration testing", "Vulnerability research",
-			"Linux administration",
 		},
 		Interests: []string{
-			"Linux and Unix philosophy", "Systems programming", "Open-source software",
-			"Terminal utilities", "Cybersecurity", "Reverse engineering",
-			"Self-hosting", "Infrastructure and automation",
+			"Linux and Unix philosophy", "Open-source software", "Terminal utilities",
+			"Cybersecurity", "Systems programming", "Self-hosting",
+			"Reverse engineering", "Infrastructure and automation",
 		},
 		Contacts: []contactItem{
 			{Name: "Email", Value: "Not provided"},

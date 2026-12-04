@@ -233,8 +233,22 @@ func TestTechnologySectionsRenderInOrder(t *testing.T) {
 	if !strings.Contains(frameworks, `data-command="cat frameworks-and-libraries.md"`) {
 		t.Error("frameworks section is missing its terminal command")
 	}
+	if count := strings.Count(frameworks, "cat frameworks-and-libraries.md"); count != 2 {
+		t.Errorf("frameworks command occurs %d times in markup, want one attribute and one text node", count)
+	}
 	if strings.Contains(frameworks, `<h2 id="frameworks-title"`) {
 		t.Error("frameworks section should not render a visible heading")
+	}
+	lastSectionIndex := -1
+	for _, id := range []string{
+		"intro", "languages", "frameworks", "projects",
+		"environment", "expertise", "interests", "contact",
+	} {
+		index := strings.Index(frameworks, `id="`+id+`"`)
+		if index <= lastSectionIndex {
+			t.Errorf("landing page section %q is missing or out of order", id)
+		}
+		lastSectionIndex = index
 	}
 }
 

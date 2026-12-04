@@ -3,6 +3,7 @@ package main
 type project struct {
 	Slug        string
 	Name        string
+	Category    string
 	Description string
 	Stack       string
 	Details     projectDetails
@@ -34,38 +35,44 @@ type projectImage struct {
 
 var projects = []project{
 	{
-		Slug:        "educationlearn",
-		Name:        "EducationLearn",
-		Description: "Project details coming soon.",
-		Stack:       "Not listed",
-	},
-	{
-		Slug:        "infohub",
-		Name:        "InfoHub",
-		Description: "Project details coming soon.",
-		Stack:       "Not listed",
-	},
-	{
-		Slug:        "lms",
-		Name:        "LMS",
-		Description: "Project details coming soon.",
-		Stack:       "Not listed",
-	},
-	{
-		Slug:        "nursora",
-		Name:        "Nursora",
-		Description: "Project details coming soon.",
-		Stack:       "Not listed",
-	},
-	{
 		Slug:        "personal-chromium-based-browser",
 		Name:        "Personal Chromium-based browser",
+		Category:    "Personal Projects",
 		Description: "Project details coming soon.",
 		Stack:       "Not listed",
 	},
 	{
 		Slug:        "arch-linux-configuration",
 		Name:        "Arch Linux configuration",
+		Category:    "Personal Projects",
+		Description: "Project details coming soon.",
+		Stack:       "Not listed",
+	},
+	{
+		Slug:        "nursora",
+		Name:        "Nursora",
+		Category:    "Personal Projects",
+		Description: "Project details coming soon.",
+		Stack:       "Not listed",
+	},
+	{
+		Slug:        "lms",
+		Name:        "LMS",
+		Category:    "Client Projects",
+		Description: "Project details coming soon.",
+		Stack:       "Not listed",
+	},
+	{
+		Slug:        "educationlearn",
+		Name:        "EducationLearn",
+		Category:    "Academic Projects",
+		Description: "Project details coming soon.",
+		Stack:       "Not listed",
+	},
+	{
+		Slug:        "infohub",
+		Name:        "InfoHub",
+		Category:    "Academic Projects",
 		Description: "Project details coming soon.",
 		Stack:       "Not listed",
 	},
