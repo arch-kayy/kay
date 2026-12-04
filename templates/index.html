@@ -76,11 +76,11 @@
           {{$category := ""}}
           {{range .Projects}}
           {{if ne $category .Category}}
-          <h3 class="project-category-title">{{.Category}}</h3>
+          <h3 class="project-category-title{{if $category}} project-category-title--separated{{end}}">{{.Category}}</h3>
           {{$category = .Category}}
           {{end}}
           <article class="project">
-            <h4>{{.Name}}</h4>
+            <h4><a class="project-name" href="/projects/{{.Slug}}">{{.Name}}</a></h4>
             <p>{{.Description}}</p>
             <p class="project-meta"><span>stack:</span> {{.Stack}} <span class="meta-divider">·</span> <span>link:</span>
               {{if .Details.Links}}{{range $index, $link := .Details.Links}}{{if $index}} · {{end}}<a href="{{$link.URL}}" target="_blank" rel="noopener noreferrer">{{$link.Label}}</a>{{end}}{{else}}Not provided{{end}}

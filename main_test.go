@@ -260,7 +260,7 @@ func TestProjectCategoryOrder(t *testing.T) {
 		{"Personal Projects", "Personal Chromium-based browser"},
 		{"Personal Projects", "Arch Linux configuration"},
 		{"Personal Projects", "Nursora"},
-		{"Client Projects", "LMS"},
+		{"Client Projects", "Learning Management System"},
 		{"Academic Projects", "EducationLearn"},
 		{"Academic Projects", "InfoHub"},
 	}
@@ -280,10 +280,15 @@ func TestProjectCategoryOrder(t *testing.T) {
 	handler.ServeHTTP(response, request)
 	body := html.UnescapeString(response.Body.String())
 
+	if strings.Count(body, "project-category-title--separated") != 2 {
+		t.Errorf("category separators = %d, want one between each of three categories",
+			strings.Count(body, "project-category-title--separated"))
+	}
+
 	lastIndex := -1
 	for _, name := range []string{
 		"Personal Projects", "Personal Chromium-based browser", "Arch Linux configuration",
-		"Nursora", "Client Projects", "LMS", "Academic Projects", "EducationLearn", "InfoHub",
+		"Nursora", "Client Projects", "Learning Management System", "Academic Projects", "EducationLearn", "InfoHub",
 	} {
 		index := strings.Index(body, name)
 		if index <= lastIndex {

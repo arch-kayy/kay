@@ -213,6 +213,12 @@ h1 {
   font-weight: 500;
 }
 
+.project-category-title--separated {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgb(69 71 90 / 62%);
+}
+
 .project-list {
   max-width: 900px;
 }
@@ -221,16 +227,16 @@ h1 {
   padding: 0.55rem 0 0.7rem;
 }
 
-.project + .project {
-  border-top: 1px solid rgb(69 71 90 / 62%);
-}
-
 .project h4 {
   display: inline;
   margin: 0;
   color: var(--blue);
   font-size: 0.94rem;
   font-weight: 500;
+}
+
+.project-name {
+  color: var(--muted);
 }
 
 .project p {

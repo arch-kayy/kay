@@ -57,7 +57,7 @@ var projects = []project{
 	},
 	{
 		Slug:        "lms",
-		Name:        "LMS",
+		Name:        "Learning Management System",
 		Category:    "Client Projects",
 		Description: "Project details coming soon.",
 		Stack:       "Not listed",
