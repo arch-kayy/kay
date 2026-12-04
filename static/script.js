@@ -6,9 +6,9 @@ if (!motionPreference.matches) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const sections = [...document.querySelectorAll(".command-section")];
-  const characterInterval = 70;
-  const commandOutputDelay = 350;
-  const nextCommandDelay = 650;
+  const characterInterval = 45;
+  const commandOutputDelay = 250;
+  const nextCommandDelay = 450;
   let stopped = false;
 
   const completeSequence = () => {
