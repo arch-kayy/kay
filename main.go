@@ -129,7 +129,7 @@ func portfolioData() pageData {
 			{Name: "Operating System", Value: "Arch Linux"},
 			{Name: "Window Manager", Value: "bspwm"},
 			{Name: "Editors", Value: "Vim, Neovim, Emacs, VS Code"},
-			{Name: "Second Brain", Value: "Org mode / org-roam"},
+			{Name: "Second Brain", Value: "Org mode / Org-roam"},
 			{Name: "Shells", Value: "Bash, Zsh"},
 			{Name: "Containerization", Value: "Docker, Podman"},
 			{Name: "Version Control", Value: "Git"},

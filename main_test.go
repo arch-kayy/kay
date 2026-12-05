@@ -356,7 +356,7 @@ func TestEnvironmentSectionRows(t *testing.T) {
 	body := response.Body.String()
 	expectedRows := []string{
 		`<div><dt>Editors</dt><dd>Vim, Neovim, Emacs, VS Code</dd></div>`,
-		`<div><dt>Second Brain</dt><dd>Org mode / org-roam</dd></div>`,
+		`<div><dt>Second Brain</dt><dd>Org mode / Org-roam</dd></div>`,
 		`<div><dt>Shells</dt><dd>Bash, Zsh</dd></div>`,
 		`<div><dt>Containerization</dt><dd>Docker, Podman</dd></div>`,
 		`<div><dt>Version Control</dt><dd>Git</dd></div>`,
