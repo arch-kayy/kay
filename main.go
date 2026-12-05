@@ -131,6 +131,7 @@ func portfolioData() pageData {
 			{Name: "Editors", Value: "Vim, Neovim, Emacs, VS Code"},
 			{Name: "Second Brain", Value: "Org mode / org-roam"},
 			{Name: "Shells", Value: "Bash, Zsh"},
+			{Name: "Containerization", Value: "Docker, Podman"},
 			{Name: "Version Control", Value: "Git"},
 			{Name: "Platforms", Value: "GitLab, Forgejo, Codeberg"},
 		},

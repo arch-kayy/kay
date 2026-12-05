@@ -357,6 +357,8 @@ func TestEnvironmentSectionRows(t *testing.T) {
 	expectedRows := []string{
 		`<div><dt>Editors</dt><dd>Vim, Neovim, Emacs, VS Code</dd></div>`,
 		`<div><dt>Second Brain</dt><dd>Org mode / org-roam</dd></div>`,
+		`<div><dt>Shells</dt><dd>Bash, Zsh</dd></div>`,
+		`<div><dt>Containerization</dt><dd>Docker, Podman</dd></div>`,
 		`<div><dt>Version Control</dt><dd>Git</dd></div>`,
 		`<div><dt>Platforms</dt><dd>GitLab, Forgejo, Codeberg</dd></div>`,
 	}
@@ -370,10 +372,10 @@ func TestEnvironmentSectionRows(t *testing.T) {
 		lastIndex += index + len(row)
 	}
 
-	versionControlIndex := strings.Index(body, expectedRows[2])
-	platformsIndex := strings.Index(body, expectedRows[3])
+	versionControlIndex := strings.Index(body, expectedRows[4])
+	platformsIndex := strings.Index(body, expectedRows[5])
 	if versionControlIndex >= 0 && platformsIndex >= 0 &&
-		strings.TrimSpace(body[versionControlIndex+len(expectedRows[2]):platformsIndex]) != "" {
+		strings.TrimSpace(body[versionControlIndex+len(expectedRows[4]):platformsIndex]) != "" {
 		t.Error("Platforms row should immediately follow Version Control")
 	}
 }
