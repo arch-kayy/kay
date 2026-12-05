@@ -23,9 +23,14 @@ type technology struct {
 	Icon string
 }
 
+type technologyCategory struct {
+	Name  string
+	Items []technology
+}
+
 type pageData struct {
-	Languages   []technology
-	Frameworks  []technology
+	Languages   []technologyCategory
+	Frameworks  []technologyCategory
 	Projects    []project
 	Environment []environmentItem
 	Expertise   []string
@@ -60,33 +65,64 @@ func main() {
 
 func portfolioData() pageData {
 	return pageData{
-		Languages: []technology{
-			{Name: "C", Icon: "c.svg"},
-			{Name: "C++", Icon: "cplusplus.svg"},
-			{Name: "Rust", Icon: "rust.svg"},
-			{Name: "Go", Icon: "go.svg"},
-			{Name: "Bash", Icon: "bash.svg"},
-			{Name: "Assembly", Icon: "assembly.svg"},
-			{Name: "TypeScript", Icon: "typescript.svg"},
-			{Name: "Ruby", Icon: "ruby.svg"},
-			{Name: "Lua", Icon: "lua.svg"},
-			{Name: "Java", Icon: "java.svg"},
-			{Name: "Python", Icon: "python.svg"},
-			{Name: "Swift", Icon: "swift.svg"},
-			{Name: "Kotlin", Icon: "kotlin.svg"},
-			{Name: "Dart", Icon: "dart.svg"},
-			{Name: "PHP", Icon: "php.svg"},
-			{Name: "JavaScript", Icon: "javascript.svg"},
-			{Name: "C#", Icon: "csharp.svg"},
+		Languages: []technologyCategory{
+			{
+				Name: "Currently Using",
+				Items: []technology{
+					{Name: "C", Icon: "c.svg"},
+					{Name: "C++", Icon: "cplusplus.svg"},
+					{Name: "Rust", Icon: "rust.svg"},
+					{Name: "Go", Icon: "go.svg"},
+					{Name: "Bash", Icon: "bash.svg"},
+					{Name: "TypeScript", Icon: "typescript.svg"},
+					{Name: "Python", Icon: "python.svg"},
+					{Name: "JavaScript", Icon: "javascript.svg"},
+				},
+			},
+			{
+				Name: "Currently Exploring",
+				Items: []technology{
+					{Name: "C#", Icon: "csharp.svg"},
+				},
+			},
+			{
+				Name: "Previously Used / Experimented",
+				Items: []technology{
+					{Name: "Assembly", Icon: "assembly.svg"},
+					{Name: "Ruby", Icon: "ruby.svg"},
+					{Name: "Lua", Icon: "lua.svg"},
+					{Name: "Java", Icon: "java.svg"},
+					{Name: "Swift", Icon: "swift.svg"},
+					{Name: "Kotlin", Icon: "kotlin.svg"},
+					{Name: "Dart", Icon: "dart.svg"},
+					{Name: "PHP", Icon: "php.svg"},
+				},
+			},
 		},
-		Frameworks: []technology{
-			{Name: "React", Icon: "react.svg"},
-			{Name: "Next.js", Icon: "nextjs.svg"},
-			{Name: "Spring Boot", Icon: "spring-boot.svg"},
-			{Name: "Ruby on Rails", Icon: "rails.svg"},
-			{Name: "Laravel", Icon: "laravel.svg"},
-			{Name: "Flutter", Icon: "flutter.svg"},
-			{Name: "ASP.NET Core", Icon: "aspnet-core.svg"},
+		Frameworks: []technologyCategory{
+			{
+				Name: "Currently Using",
+				Items: []technology{
+					{Name: "React", Icon: "react.svg"},
+					{Name: "Next.js", Icon: "nextjs.svg"},
+				},
+			},
+			{
+				Name: "Currently Exploring",
+				Items: []technology{
+					{Name: "ASP.NET Core", Icon: "aspnet-core.svg"},
+				},
+			},
+			{
+				Name: "Previously Used / Experimented",
+				Items: []technology{
+					{Name: "Spring Boot", Icon: "spring-boot.svg"},
+					{Name: "Ruby on Rails", Icon: "rails.svg"},
+					{Name: "Laravel", Icon: "laravel.svg"},
+					{Name: "Flutter", Icon: "flutter.svg"},
+					{Name: "ASP.NET Framework (Classic)", Icon: "aspnet-framework.svg"},
+				},
+			},
 		},
 		Projects: projects,
 		Environment: []environmentItem{

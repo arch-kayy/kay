@@ -37,14 +37,17 @@
       </p>
       <div class="command-output">
         <h2 id="languages-title" class="sr-only">Programming languages</h2>
-        <ul class="language-grid" aria-label="Programming languages">
-          {{range .Languages}}
+        {{range .Languages}}
+        <h3 class="technology-category-title">{{.Name}}</h3>
+        <ul class="language-grid" aria-label="{{.Name}} programming languages">
+          {{range .Items}}
           <li class="language-item">
-            <img src="/static/icons/{{.Icon}}" width="48" height="48" alt="">
+            {{if .Icon}}<img src="/static/icons/{{.Icon}}" width="48" height="48" alt="">{{end}}
             <span>{{.Name}}</span>
           </li>
           {{end}}
         </ul>
+        {{end}}
       </div>
     </section>
 
@@ -54,14 +57,17 @@
         <span class="command-text" data-command="cat frameworks-and-libraries.md"><span class="typed-command">cat frameworks-and-libraries.md</span></span>
       </p>
       <div class="command-output">
-        <ul class="language-grid" aria-label="Frameworks and libraries">
-          {{range .Frameworks}}
+        {{range .Frameworks}}
+        <h3 class="technology-category-title">{{.Name}}</h3>
+        <ul class="language-grid" aria-label="{{.Name}} frameworks and libraries">
+          {{range .Items}}
           <li class="language-item">
-            <img src="/static/icons/{{.Icon}}" width="48" height="48" alt="">
+            {{if .Icon}}<img src="/static/icons/{{.Icon}}" width="48" height="48" alt="">{{end}}
             <span>{{.Name}}</span>
           </li>
           {{end}}
         </ul>
+        {{end}}
       </div>
     </section>
 

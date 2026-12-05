@@ -206,7 +206,8 @@ h1 {
   object-fit: contain;
 }
 
-.project-category-title {
+.project-category-title,
+.technology-category-title {
   margin: 0.85rem 0 0.2rem;
   color: var(--teal);
   font-size: 0.9rem;

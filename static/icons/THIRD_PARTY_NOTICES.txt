@@ -25,6 +25,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
+ASP.NET Framework (Classic) SVG
+-------------------------------
+Source: https://commons.wikimedia.org/wiki/File:Asp.net.svg
+License: Public domain (text logo)
+Note: The ASP.NET name and logo may be subject to trademark restrictions.
+
+
 Assembly SVG
 ------------
 Source: https://www.svgrepo.com/svg/373445/assembly/

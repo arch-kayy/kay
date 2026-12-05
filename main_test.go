@@ -155,43 +155,69 @@ func TestProjectTemplateRendersOptionalStructuredDetails(t *testing.T) {
 	}
 }
 
-func TestLanguageIconsExist(t *testing.T) {
+func TestTechnologyCategoriesAndIcons(t *testing.T) {
 	data := portfolioData()
-	expectedLanguages := []string{
-		"C", "C++", "Rust", "Go", "Bash", "Assembly", "TypeScript", "Ruby",
-		"Lua", "Java", "Python", "Swift", "Kotlin", "Dart", "PHP",
-		"JavaScript", "C#",
+	expectedLanguages := []struct {
+		category string
+		items    []string
+	}{
+		{"Currently Using", []string{"C", "C++", "Rust", "Go", "Bash", "TypeScript", "Python", "JavaScript"}},
+		{"Currently Exploring", []string{"C#"}},
+		{"Previously Used / Experimented", []string{"Assembly", "Ruby", "Lua", "Java", "Swift", "Kotlin", "Dart", "PHP"}},
 	}
 	if len(data.Languages) != len(expectedLanguages) {
-		t.Fatalf("language count = %d, want %d", len(data.Languages), len(expectedLanguages))
+		t.Fatalf("language category count = %d, want %d", len(data.Languages), len(expectedLanguages))
 	}
-
-	for index, item := range data.Languages {
-		t.Run(item.Name, func(t *testing.T) {
-			if item.Name != expectedLanguages[index] {
-				t.Errorf("language[%d] = %q, want %q", index, item.Name, expectedLanguages[index])
+	for index, category := range data.Languages {
+		expected := expectedLanguages[index]
+		if category.Name != expected.category || len(category.Items) != len(expected.items) {
+			t.Fatalf("language category[%d] = %q with %d items, want %q with %d",
+				index, category.Name, len(category.Items), expected.category, len(expected.items))
+		}
+		for itemIndex, item := range category.Items {
+			if item.Name != expected.items[itemIndex] {
+				t.Errorf("language %q item[%d] = %q, want %q", category.Name, itemIndex, item.Name, expected.items[itemIndex])
 			}
 			if _, err := os.Stat(filepath.Join("static", "icons", item.Icon)); err != nil {
 				t.Errorf("language icon %q: %v", item.Icon, err)
 			}
-		})
+		}
 	}
 
-	expectedFrameworks := []string{
-		"React", "Next.js", "Spring Boot", "Ruby on Rails", "Laravel", "Flutter", "ASP.NET Core",
+	expectedFrameworks := []struct {
+		category string
+		items    []technology
+	}{
+		{"Currently Using", []technology{{Name: "React", Icon: "react.svg"}, {Name: "Next.js", Icon: "nextjs.svg"}}},
+		{"Currently Exploring", []technology{{Name: "ASP.NET Core", Icon: "aspnet-core.svg"}}},
+		{"Previously Used / Experimented", []technology{
+			{Name: "Spring Boot", Icon: "spring-boot.svg"},
+			{Name: "Ruby on Rails", Icon: "rails.svg"},
+			{Name: "Laravel", Icon: "laravel.svg"},
+			{Name: "Flutter", Icon: "flutter.svg"},
+			{Name: "ASP.NET Framework (Classic)", Icon: "aspnet-framework.svg"},
+		}},
 	}
 	if len(data.Frameworks) != len(expectedFrameworks) {
-		t.Fatalf("framework count = %d, want %d", len(data.Frameworks), len(expectedFrameworks))
+		t.Fatalf("framework category count = %d, want %d", len(data.Frameworks), len(expectedFrameworks))
 	}
-	for index, item := range data.Frameworks {
-		t.Run(item.Name, func(t *testing.T) {
-			if item.Name != expectedFrameworks[index] {
-				t.Errorf("framework[%d] = %q, want %q", index, item.Name, expectedFrameworks[index])
+	for index, category := range data.Frameworks {
+		expected := expectedFrameworks[index]
+		if category.Name != expected.category || len(category.Items) != len(expected.items) {
+			t.Fatalf("framework category[%d] = %q with %d items, want %q with %d",
+				index, category.Name, len(category.Items), expected.category, len(expected.items))
+		}
+		for itemIndex, item := range category.Items {
+			expectedItem := expected.items[itemIndex]
+			if item != expectedItem {
+				t.Errorf("framework %q item[%d] = %+v, want %+v", category.Name, itemIndex, item, expectedItem)
 			}
-			if _, err := os.Stat(filepath.Join("static", "icons", item.Icon)); err != nil {
-				t.Errorf("framework icon %q: %v", item.Icon, err)
+			if item.Icon != "" {
+				if _, err := os.Stat(filepath.Join("static", "icons", item.Icon)); err != nil {
+					t.Errorf("framework icon %q: %v", item.Icon, err)
+				}
 			}
-		})
+		}
 	}
 }
 
@@ -202,34 +228,51 @@ func TestTechnologySectionsRenderInOrder(t *testing.T) {
 	handler.ServeHTTP(response, request)
 	body := html.UnescapeString(response.Body.String())
 
-	for _, name := range []string{
-		"C", "C++", "Rust", "Go", "Bash", "Assembly", "TypeScript", "Ruby",
-		"Lua", "Java", "Python", "Swift", "Kotlin", "Dart", "PHP", "JavaScript", "C#",
-		"React", "Next.js", "Spring Boot",
-		"Ruby on Rails", "Laravel", "Flutter", "ASP.NET Core",
-	} {
-		if !strings.Contains(body, name) {
-			t.Errorf("landing page missing technology %q", name)
-		}
-	}
-
 	expectedOrder := []string{
+		`<h3 class="technology-category-title">Currently Using</h3>`,
 		`<span>C</span>`, `<span>C++</span>`, `<span>Rust</span>`, `<span>Go</span>`,
-		`<span>Bash</span>`, `<span>Assembly</span>`, `<span>TypeScript</span>`,
-		`<span>Ruby</span>`, `<span>Lua</span>`, `<span>Java</span>`, `<span>Python</span>`,
+		`<span>Bash</span>`, `<span>TypeScript</span>`, `<span>Python</span>`, `<span>JavaScript</span>`,
+		`<h3 class="technology-category-title">Currently Exploring</h3>`,
+		`<span>C#</span>`,
+		`<h3 class="technology-category-title">Previously Used / Experimented</h3>`,
+		`<span>Assembly</span>`, `<span>Ruby</span>`, `<span>Lua</span>`, `<span>Java</span>`,
 		`<span>Swift</span>`, `<span>Kotlin</span>`, `<span>Dart</span>`, `<span>PHP</span>`,
-		`<span>JavaScript</span>`, `<span>C#</span>`,
-		`<span>React</span>`, `<span>Next.js</span>`, `<span>Spring Boot</span>`,
-		`<span>Ruby on Rails</span>`, `<span>Laravel</span>`, `<span>Flutter</span>`,
+		`<h3 class="technology-category-title">Currently Using</h3>`,
+		`<span>React</span>`, `<span>Next.js</span>`,
+		`<h3 class="technology-category-title">Currently Exploring</h3>`,
 		`<span>ASP.NET Core</span>`,
+		`<h3 class="technology-category-title">Previously Used / Experimented</h3>`,
+		`<span>Spring Boot</span>`, `<span>Ruby on Rails</span>`, `<span>Laravel</span>`,
+		`<span>Flutter</span>`, `<span>ASP.NET Framework (Classic)</span>`,
 	}
 	lastIndex := -1
 	for _, item := range expectedOrder {
-		index := strings.Index(body, item)
-		if index <= lastIndex {
+		index := strings.Index(body[lastIndex+1:], item)
+		if index < 0 {
 			t.Errorf("technology content %q is missing or out of order", item)
+			continue
 		}
-		lastIndex = index
+		lastIndex += index + 1
+	}
+
+	if strings.Contains(response.Body.String(), `src="/static/icons/"`) {
+		t.Error("technology without an icon should not render an empty icon path")
+	}
+	classicIndex := strings.Index(body, `<span>ASP.NET Framework (Classic)</span>`)
+	if classicIndex < 0 {
+		t.Fatal("ASP.NET Framework (Classic) entry is missing")
+	}
+	classicStart := strings.LastIndex(body[:classicIndex], `<li class="language-item">`)
+	classicEndOffset := strings.Index(body[classicIndex:], `</li>`)
+	if classicStart < 0 || classicEndOffset < 0 {
+		t.Fatal("ASP.NET Framework (Classic) entry markup is incomplete")
+	}
+	classicMarkup := body[classicStart : classicIndex+classicEndOffset]
+	if !strings.Contains(classicMarkup, `src="/static/icons/aspnet-framework.svg"`) {
+		t.Error("ASP.NET Framework (Classic) should render its legacy ASP.NET icon")
+	}
+	if strings.Contains(classicMarkup, `aspnet-core.svg`) {
+		t.Error("ASP.NET Framework (Classic) should not use the ASP.NET Core icon")
 	}
 
 	frameworks := response.Body.String()
