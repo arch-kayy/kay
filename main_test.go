@@ -303,3 +303,34 @@ func TestProjectCategoryOrder(t *testing.T) {
 		lastIndex = index
 	}
 }
+
+func TestEnvironmentSectionRows(t *testing.T) {
+	handler := newHandler(testTemplates(t), portfolioData())
+	request := httptest.NewRequest(http.MethodGet, "/", nil)
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+
+	body := response.Body.String()
+	expectedRows := []string{
+		`<div><dt>Editors</dt><dd>Vim, Neovim, Emacs, VS Code</dd></div>`,
+		`<div><dt>Second Brain</dt><dd>Org mode / org-roam</dd></div>`,
+		`<div><dt>Version Control</dt><dd>Git</dd></div>`,
+		`<div><dt>Platforms</dt><dd>GitLab, Forgejo, Codeberg</dd></div>`,
+	}
+	lastIndex := strings.Index(body, `<dl class="config-list">`)
+	for _, row := range expectedRows {
+		index := strings.Index(body[lastIndex:], row)
+		if index < 0 {
+			t.Errorf("environment section missing row %q", row)
+			continue
+		}
+		lastIndex += index + len(row)
+	}
+
+	versionControlIndex := strings.Index(body, expectedRows[2])
+	platformsIndex := strings.Index(body, expectedRows[3])
+	if versionControlIndex >= 0 && platformsIndex >= 0 &&
+		strings.TrimSpace(body[versionControlIndex+len(expectedRows[2]):platformsIndex]) != "" {
+		t.Error("Platforms row should immediately follow Version Control")
+	}
+}

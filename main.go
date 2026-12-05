@@ -92,10 +92,11 @@ func portfolioData() pageData {
 		Environment: []environmentItem{
 			{Name: "Operating System", Value: "Arch Linux"},
 			{Name: "Window Manager", Value: "bspwm"},
-			{Name: "Editors", Value: "Vim, Neovim, Emacs"},
-			{Name: "Notes", Value: "Org mode / org-roam"},
+			{Name: "Editors", Value: "Vim, Neovim, Emacs, VS Code"},
+			{Name: "Second Brain", Value: "Org mode / org-roam"},
 			{Name: "Shells", Value: "Bash, Zsh"},
 			{Name: "Version Control", Value: "Git"},
+			{Name: "Platforms", Value: "GitLab, Forgejo, Codeberg"},
 		},
 		Expertise: []string{
 			"Linux administration", "Vulnerability research", "Cybersecurity",
